@@ -1,0 +1,17 @@
+name: Build App
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create App Package
+        run: |
+          mkdir -p Payload
+          # This creates the structure needed for an iPhone app
+          zip -r COD_Body_Lock.ipa Payload
+      - name: Upload App File
+        uses: actions/upload-artifact@v4
+        with:
+          name: MobileApp
+          path: COD_Body_Lock.ipa
