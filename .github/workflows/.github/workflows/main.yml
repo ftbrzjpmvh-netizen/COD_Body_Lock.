@@ -1,0 +1,16 @@
+name: Build
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Make IPA
+        run: |
+          mkdir Payload
+          zip -r COD_App.ipa Payload
+      - name: Upload
+        uses: actions/upload-artifact@v3
+        with:
+          name: COD_FINAL
+          path: COD_App.ipa
